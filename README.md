@@ -1,58 +1,82 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Nada Merdu Studio — Sistem Informasi Studio Musik
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web Sistem Informasi Manajemen Studio Musik berbasis **Laravel** dan **MySQL** untuk mengelola operasional studio latihan dan rekaman, mencakup autentikasi (Email & Google OAuth 2.0), pengaturan hak akses berbasis peran (*Admin* & *Staff*), manajemen ruangan, inventaris alat musik, transaksi booking anti-bentrok, sewa alat tambahan, struk booking, serta laporan pendapatan.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Anggota Kelompok
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Kelas:** TI.5B — S1 Teknik Informatika, Fakultas Teknologi Informasi, Universitas Adhirajasa Reswara Sanjaya (ARS University)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| No | Nama Lengkap | NIM | Peran |
+|----|--------------|-----|-------|
+| 1 | Ade Hanapi | 17231018 | Inisialisasi proyek Laravel, migrasi & seeder master, CRUD Ruangan Studio & Alat Musik |
+| 2 | Muhamad Adri Rinjani | 17241025 | Modul Booking (anti-bentrok, sewa alat tambahan, detail/struk), Autentikasi & Google OAuth 2.0, Middleware Role, Dashboard, Laporan Pendapatan, & Desain UI Light Theme |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur Utama
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Autentikasi & Google OAuth 2.0**: Login email/kata sandi, registrasi staf baru, logout, serta login menggunakan akun Google (`OAuth 2.0`).
+- **Middleware & Hak Akses (`auth`, `role:admin`)**:
+  - **Admin**: akses penuh semua modul, termasuk tambah/edit/hapus master Ruangan Studio dan Alat Musik.
+  - **Staff**: akses Dashboard, pengelolaan Booking Studio, Laporan Pendapatan, serta tampilan *read-only* untuk Ruangan & Alat Musik.
+- **Dashboard Ringkasan**: jadwal hari ini, booking menunggu konfirmasi, ketersediaan ruangan, pendapatan bulan berjalan, jadwal mendatang, dan daftar alat yang perlu pengecekan.
+- **Manajemen Ruangan Studio (CRUD)**: kode ruangan, nama, kapasitas, tarif per jam, status (`available` / `maintenance`), dan deskripsi fasilitas.
+- **Manajemen Alat Musik & Inventaris (CRUD)**: nama alat, kategori, penempatan ruangan, stok unit, tarif sewa tambahan per jam, dan kondisi (`baik` / `perlu_cek`).
+- **Booking & Penyewaan Studio (CRUD + Detail/Struk)**:
+  - Validasi **anti-bentrok jadwal** per ruangan, tanggal, dan rentang jam.
+  - Pilihan **sewa alat musik tambahan** (relasi *many-to-many* `booking_instrument`) dengan kalkulasi estimasi total biaya otomatis.
+  - Pencarian kode/nama/telepon, filter status & tanggal, aksi ubah status cepat (`pending` → `confirmed` → `completed` / `cancelled`), serta halaman detail & cetak struk.
+- **Laporan Pendapatan**: filter rentang tanggal & ruangan, ringkasan kontribusi per ruangan, daftar transaksi valid, dan fitur cetak laporan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Teknologi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Backend**: PHP 8.3+, Laravel 13, Eloquent ORM
+- **Database**: MySQL
+- **Frontend**: Blade Template, Tailwind CSS
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
-```
+## Instalasi & Menjalankan Lokal
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+1. Clone repository dan masuk ke direktori proyek:
+   ```bash
+   git clone https://github.com/hansen29/nada-merdu-UTS.git
+   cd nada-merdu-UTS
+   ```
+2. Install dependensi:
+   ```bash
+   composer install
+   ```
+3. Salin `.env.example` menjadi `.env`, generate key, lalu sesuaikan konfigurasi database MySQL & Google OAuth:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Konfigurasi Google OAuth di `.env` (opsional jika ingin menguji login Google):
+   ```env
+   GOOGLE_CLIENT_ID=your-google-client-id
+   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   GOOGLE_REDIRECT_URI="http://localhost:8000/auth/google/callback"
+   ```
+4. Jalankan migration dan seeder:
+   ```bash
+   php artisan migrate --seed
+   ```
+5. Jalankan server pengembangan:
+   ```bash
+   php artisan serve
+   ```
+6. Buka `http://localhost:8000` di browser.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Akun Demo (Seeder)
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Email | Kata Sandi |
+|-------|-------|------------|
+| Admin | `admin@nadamerdu.test` | `password` |
+| Staff | `staff@nadamerdu.test` | `password` |

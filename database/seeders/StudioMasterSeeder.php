@@ -32,6 +32,17 @@ class StudioMasterSeeder extends Seeder
             ]
         );
 
+        $studioC = Room::updateOrCreate(
+            ['code' => 'RM-03'],
+            [
+                'name' => 'Studio C - Recording & Mixing',
+                'capacity' => 4,
+                'hourly_rate' => 120000,
+                'status' => 'maintenance',
+                'description' => 'Ruang rekaman kedap suara dengan audio interface 16-channel dan monitor studio.',
+            ]
+        );
+
         Instrument::updateOrCreate(
             ['name' => 'Drum Set Tama Imperialstar'],
             [
@@ -51,6 +62,39 @@ class StudioMasterSeeder extends Seeder
                 'stock' => 2,
                 'rental_rate' => 20000,
                 'condition' => 'baik',
+            ]
+        );
+
+        Instrument::updateOrCreate(
+            ['name' => 'Yamaha TRBX304 Bass'],
+            [
+                'room_id' => $studioA->id,
+                'category' => 'Bass',
+                'stock' => 2,
+                'rental_rate' => 15000,
+                'condition' => 'baik',
+            ]
+        );
+
+        Instrument::updateOrCreate(
+            ['name' => 'Roland XPS-10 Synthesizer'],
+            [
+                'room_id' => null,
+                'category' => 'Keyboard',
+                'stock' => 1,
+                'rental_rate' => 25000,
+                'condition' => 'baik',
+            ]
+        );
+
+        Instrument::updateOrCreate(
+            ['name' => 'Audio-Technica AT2020 Condenser'],
+            [
+                'room_id' => $studioC->id,
+                'category' => 'Mikrofon',
+                'stock' => 3,
+                'rental_rate' => 10000,
+                'condition' => 'perlu_cek',
             ]
         );
     }
